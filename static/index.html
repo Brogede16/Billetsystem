@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Billetsystem 2026 Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow">API-first backend demo</p>
+          <h1>Billetsystem 2026</h1>
+          <p class="hero-text">
+            En Render-klar prototype bygget direkte ud fra kravspecifikationen. Vælg frontend, klik
+            gennem flows, og se hvordan handlingerne bliver gemt og visualiseret i backenden.
+          </p>
+        </div>
+        <div class="hero-metrics" id="heroMetrics"></div>
+      </header>
+
+      <main class="app-layout">
+        <section class="main-stack">
+          <section class="card section">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Frontend-vælger</p>
+                <h2>Vælg oplevelse ved ankomst</h2>
+              </div>
+              <button class="ghost-button" id="resetExperienceButton" type="button">Nulstil valg</button>
+            </div>
+            <div class="experience-grid" id="experienceCards"></div>
+          </section>
+
+          <section class="card section">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Aktiv oplevelse</p>
+                <h2 id="workspaceTitle">Vælg en frontend for at starte demoen</h2>
+              </div>
+              <div class="status-pill" id="workspaceBadge">Afventer valg</div>
+            </div>
+            <div id="noticeArea"></div>
+            <div class="workspace-grid">
+              <div class="workspace-main" id="workspaceContent"></div>
+              <aside class="workspace-side" id="requirementsPanel"></aside>
+            </div>
+          </section>
+        </section>
+
+        <aside class="card section side-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Backend pulse</p>
+              <h2>Live aktivitet og grafer</h2>
+            </div>
+            <div class="status-pill positive">Gemmes i serveren</div>
+          </div>
+          <div class="kpi-grid" id="kpiGrid"></div>
+          <section class="chart-block">
+            <div class="chart-header">
+              <h3>Aktivitet pr. frontend</h3>
+              <span>Event-log</span>
+            </div>
+            <div id="channelChart"></div>
+          </section>
+          <section class="chart-block">
+            <div class="chart-header">
+              <h3>Omsætningstrend</h3>
+              <span>Historik + live demo</span>
+            </div>
+            <div id="revenueChart"></div>
+          </section>
+          <section class="chart-block">
+            <div class="chart-header">
+              <h3>Dagens visninger</h3>
+              <span>Belægning pr. sal</span>
+            </div>
+            <div id="occupancyChart"></div>
+          </section>
+          <section class="chart-block">
+            <div class="chart-header">
+              <h3>Kravlandskab</h3>
+              <span>Importerede ark fra Excel</span>
+            </div>
+            <div id="requirementsSummary"></div>
+          </section>
+          <section class="chart-block">
+            <div class="chart-header">
+              <h3>Seneste hændelser</h3>
+              <span>Gemte payloads</span>
+            </div>
+            <div class="event-feed" id="eventFeed"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
